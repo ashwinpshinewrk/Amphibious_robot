@@ -4,6 +4,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bathroom/protos/Toilet.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/obstacles/protos/OilBarrel.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/tdk/protos/Mpu-9250.proto"
 
 WorldInfo {
   basicTimeStep 8
@@ -17,8 +18,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation 0.10479908535792347 0.1320981238678074 -0.9856811032878475 1.3554561726616403
-  position -2.0776568956154344 4.814446155255392 0.6133335345295704
+  orientation 0.18286001489956885 0.25577114811461654 -0.9492856971128663 1.2910332938414701
+  position -0.948276533816403 3.3496203455030678 1.9089457620617425
 }
 DirectionalLight {
   ambientIntensity 0.5
@@ -34,6 +35,9 @@ Robot {
   translation 0.000263215789062507 -1.487733895902811e-06 -0.08273457551692834
   rotation 0.005434029016140012 0.9999843110370319 0.0013597824989568122 0.0008969759812212752
   children [
+    Mpu-9250 {
+      translation 0 0 0.152
+    }
     Shape {
       appearance PBRAppearance {
         baseColor 0.75 0.75 0.78
@@ -46,11 +50,6 @@ Robot {
         ]
       }
     }
-    Display {
-      name "map"
-      width 150
-      height 150
-    }
     Lidar {
       translation 0.112 0 0.205
       horizontalResolution 360
@@ -61,8 +60,6 @@ Robot {
       minRange 0.15
       maxRange 12
       type "rotating"
-      noise 0.01
-      defaultFrequency 5.5
       maxFrequency 10
     }
     HingeJoint {
@@ -111,8 +108,6 @@ Robot {
         physics Physics {
           mass 1.5
         }
-        linearVelocity -7.751102293451753e-11 2.2428898690702128e-07 -3.271695456417911e-08
-        angularVelocity -3.314704436908617e-06 -3.273230263753202e-10 2.28217553098469e-09
       }
     }
     HingeJoint {
@@ -161,8 +156,6 @@ Robot {
         physics Physics {
           mass 1.5
         }
-        linearVelocity 3.4155356538671126e-11 2.2428998304187963e-07 3.8346864480813106e-08
-        angularVelocity -3.3147284962387327e-06 -3.1073239403480677e-10 2.282197116228473e-09
       }
     }
   ]

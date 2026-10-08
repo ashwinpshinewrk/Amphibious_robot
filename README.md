@@ -23,6 +23,12 @@ source install/setup.bash
 - `/hardware` : Contain all CAD files, electronic schematics and datasheets
 - `/src` : ROS2 source directory with all packages
 
+### ROS2 Structure
+
+- `amphi_hardware` : Contains connects ROS2 to ESP32 
+- `amphi_perceptible` : Contains GoPro video stream processing.
+
+
 ## Running the simulation
 
 ``` bash

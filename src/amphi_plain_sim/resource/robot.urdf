@@ -1,6 +1,32 @@
 <?xml version="1.0" ?>
 <robot name="AmphiBot">
+
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.43 0.30 0.10"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <link name="lidar_link"/>
+
+    <!-- Matches Lidar { translation 0.112 0 0.205 } in plain_world.wbt -->
+    <joint name="lidar_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="lidar_link"/>
+        <origin xyz="0.112 0.0 0.205" rpy="0 0 0"/>
+    </joint>
+
     <webots>
         <plugin type="amphi_plain_sim.amphi_sim_plain_driver.PlainDriver" />
+
+        <device reference="lidar" type="Lidar">
+            <ros>
+                <frameName>lidar_link</frameName>
+                <topicName>/robot/lidar</topicName>
+            </ros>
+        </device>
     </webots>
 </robot>

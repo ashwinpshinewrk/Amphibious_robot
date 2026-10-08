@@ -9,6 +9,7 @@ data_files.append(('share/' + package_name + '/worlds', ['worlds/plain_world.wbt
 data_files.append(('share/' + package_name + '/resource', ['resource/robot.urdf']))
 data_files.append(('share/' + package_name + '/worlds/meshes', ['worlds/meshes/body.stl','worlds/meshes/screw_left.stl','worlds/meshes/screw_right.stl']))
 data_files.append(('share/' + package_name, ['package.xml']))
+data_files.append(('share/' + package_name + '/config', ['config/mapper_params.yaml']))
 setup(
     name=package_name,
     version='0.0.0',

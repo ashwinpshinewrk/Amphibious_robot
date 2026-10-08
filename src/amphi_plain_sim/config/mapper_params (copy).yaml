@@ -1,0 +1,16 @@
+slam_toolbox:
+  ros__parameters:
+    # Solver params
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+
+    # Toolbox params
+    odom_frame: odom
+    base_frame: base_link
+    map_frame: map
+    scan_topic: /scan # Webots lidar topic needs to map here
+    mode: mapping # localized mapping mode
+
+    # Match these with your Webots Lidar properties
+    max_laser_range: 20.0
+    min_laser_range: 0.1
