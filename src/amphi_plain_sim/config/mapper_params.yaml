@@ -29,4 +29,12 @@ slam_toolbox:
     # Add a scan sooner than the defaults (0.5 m / 0.5 rad); the arena is only 6x6 m
     minimum_travel_distance: 0.1
     minimum_travel_heading: 0.1
-    do_loop_closing: true
+
+    # --- Sim mapping with ground-truth odometry ---
+    # Webots' own maintainers disable slam_toolbox scan matching in their packages
+    # (webots_ros2 issue #743): it misbehaves on Webots lidar data and smears the map.
+    # With exact odometry we don't need it, so the map is built purely from known poses.
+    # Turn BOTH back on (and tune) once you move to noisy/real odometry.
+    use_scan_matching: false
+    use_scan_barycenter: false
+    do_loop_closing: false

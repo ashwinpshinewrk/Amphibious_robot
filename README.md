@@ -43,6 +43,13 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 ```
 
+```bash
+ros2 run rviz2 rviz2 --ros-args -p use_sim_time:=true
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard 
+
+```
+
 ## Dependencies
 
 ```bash

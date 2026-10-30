@@ -17,7 +17,14 @@
         <parent link="base_link"/>
         <child link="lidar_link"/>
         <origin xyz="0.112 0.0 0.205" rpy="0 0 0"/>
-    </joint>
+  </joint>
+  <link name="camera_link"/>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <origin xyz="0.2 0 0.12" rpy="0 0 0" />
+  </joint>
+
 
     <webots>
         <plugin type="amphi_plain_sim.amphi_sim_plain_driver.PlainDriver" />
@@ -27,6 +34,15 @@
                 <frameName>lidar_link</frameName>
                 <topicName>/robot/lidar</topicName>
             </ros>
-        </device>
-    </webots>
+    </device>
+    <device reference="camera" type="Camera">
+      <ros>
+        <enabled>true</enabled>
+        <alwaysOn>true</alwaysOn>
+        <updateRate>30</updateRate>
+        <topicName>/camera</topicName>
+        <frameName>camera_link</frameName>
+      </ros>
+    </device>
+     </webots>
 </robot>

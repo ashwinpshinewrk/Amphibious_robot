@@ -2,7 +2,6 @@
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bathroom/protos/Toilet.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/obstacles/protos/OilBarrel.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/tdk/protos/Mpu-9250.proto"
 
@@ -12,14 +11,14 @@ WorldInfo {
     ContactProperties {
       material1 "screw"
       coulombFriction [
-        0.5
+        0
       ]
     }
   ]
 }
 Viewpoint {
-  orientation 0.18286001489956885 0.25577114811461654 -0.9492856971128663 1.2910332938414701
-  position -0.948276533816403 3.3496203455030678 1.9089457620617425
+  orientation 0.19225049129649965 0.20712101788606407 -0.9592396116435639 1.537941082499414
+  position -0.6011386582632219 8.065242573912066 3.2318174538105238
 }
 DirectionalLight {
   ambientIntensity 0.5
@@ -32,9 +31,14 @@ RectangleArena {
   wallHeight 0.3
 }
 Robot {
-  translation 0.000263215789062507 -1.487733895902811e-06 -0.08273457551692834
-  rotation 0.005434029016140012 0.9999843110370319 0.0013597824989568122 0.0008969759812212752
+  translation 0.0002632148977177451 -1.48772844517581e-06 -0.08273557616189677
+  rotation 0.005433187949463957 0.9999843156320048 0.0013597642062642464 0.0008969859648176746
   children [
+    Camera {
+      translation 0.2 0 0.12
+      width 848
+      height 480
+    }
     Mpu-9250 {
       translation 0 0 0.152
     }
@@ -64,7 +68,7 @@ Robot {
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -0.002521803097476548
+        position -0.002522152327786996
         anchor 0 -0.20263 0
       }
       device [
@@ -79,7 +83,7 @@ Robot {
       ]
       endPoint Solid {
         translation 0 -0.20263 0
-        rotation -1 0 0 0.0025218030974859837
+        rotation -1 0 0 0.0025221523277002677
         children [
           Shape {
             appearance PBRAppearance {
@@ -108,11 +112,13 @@ Robot {
         physics Physics {
           mass 1.5
         }
+        linearVelocity 4.966397591330816e-17 1.4642663893753106e-18 1.231784202264636e-16
+        angularVelocity -8.095396172193126e-14 3.1012589278653067e-16 4.169080163417856e-20
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 0.002521058353555001
+        position 0.002521407586233989
         anchor 0 0.20263 0
       }
       device [
@@ -127,7 +133,7 @@ Robot {
       ]
       endPoint Solid {
         translation 0 0.20263 0
-        rotation 1 0 0 0.0025210583535769195
+        rotation 1 0 0 0.002521407586197733
         children [
           Shape {
             appearance PBRAppearance {
@@ -156,6 +162,8 @@ Robot {
         physics Physics {
           mass 1.5
         }
+        linearVelocity 6.716849598823666e-18 1.6909428382446043e-18 2.1790328366248032e-16
+        angularVelocity 8.151423223314622e-14 7.423145872495008e-20 -1.4614112103630933e-16
       }
     }
   ]
@@ -173,14 +181,27 @@ Robot {
   }
   controller "<extern>"
   supervisor TRUE
-  linearVelocity -2.187390435464197e-11 2.2319683603618757e-07 -7.663454368849176e-10
-  angularVelocity 1.7963478609645347e-07 -1.5907370924883236e-10 -8.826039366969611e-10
+  linearVelocity -1.6138708206068425e-17 -1.8159679836441266e-18 -4.252615509191564e-16
+  angularVelocity 4.1715330769341595e-19 5.959718989729025e-16 -7.30002443777573e-17
 }
 TexturedBackground {
 }
-Toilet {
-  translation -1.7 -0.75 -0.16
+OilBarrel {
+  translation 0.55 1.18 0.29
 }
 OilBarrel {
-  translation 0.53 1.18 0.29
+  translation -1.42 1.18 0.29
+  name "oil barrel(1)"
+}
+OilBarrel {
+  translation -1.42 -1.01 0.29
+  name "oil barrel(2)"
+}
+OilBarrel {
+  translation 1.79 -0.73 0.29
+  name "oil barrel(3)"
+}
+OilBarrel {
+  translation -0.13 -1.35 0.29
+  name "oil barrel(4)"
 }
