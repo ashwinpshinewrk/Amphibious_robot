@@ -4,6 +4,14 @@ This repo contains all the software , hardware and diagrams.
 
 Built on ROS2 Jazzy.
 
+```
+touch managed_components/micro-ros__micro_ros_espidf_component/micro_ros_src/src/ros2_tracing/tracetools_launch_examples/COLCON_IGNORE
+
+
+```
+
+
+
 ## Quick Start
 
 You can build this with these steps, but make sure to install ROS2 jazzy, g++ and other dependencies of ROS2.
