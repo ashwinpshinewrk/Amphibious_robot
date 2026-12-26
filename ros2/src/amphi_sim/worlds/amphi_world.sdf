@@ -1,0 +1,101 @@
+<?xml version="1.0" ?>
+<sdf version="1.11">
+  <world name="amphi_world">
+    <!-- Physics matching Webots basicTimeStep = 8ms -->
+    <physics name="8ms" type="ignored">
+      <max_step_size>0.008</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Core Gazebo Jetty World Systems -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <!-- Spherical coordinates required for GPS (NavSat) in Part 3 -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>11.2588</latitude_deg>
+      <longitude_deg>75.7804</longitude_deg>
+      <elevation>0.0</elevation>
+      <heading_deg>0.0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- Directional Light -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.3 -0.4 -1</direction>
+    </light>
+
+    <!-- 6m x 6m RectangleArena (Floor top surface sits at z = 0) -->
+    <model name="rectangle_arena">
+      <static>true</static>
+      <pose>0 0.21 0 0 0 0</pose>
+      <link name="arena_link">
+        <!-- Floor -->
+        <collision name="floor_col">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>6.0 6.0 0.1</size></box></geometry>
+        </collision>
+        <visual name="floor_vis">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>6.0 6.0 0.1</size></box></geometry>
+          <material>
+            <ambient>0.65 0.55 0.45 1</ambient>
+            <diffuse>0.65 0.55 0.45 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- +X Wall -->
+        <collision name="wall_pos_x_col">
+          <pose>3.005 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.01 6.0 0.3</size></box></geometry>
+        </collision>
+        <visual name="wall_pos_x_vis">
+          <pose>3.005 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.01 6.0 0.3</size></box></geometry>
+        </visual>
+
+        <!-- -X Wall -->
+        <collision name="wall_neg_x_col">
+          <pose>-3.005 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.01 6.0 0.3</size></box></geometry>
+        </collision>
+        <visual name="wall_neg_x_vis">
+          <pose>-3.005 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.01 6.0 0.3</size></box></geometry>
+        </visual>
+
+        <!-- +Y Wall -->
+        <collision name="wall_pos_y_col">
+          <pose>0 3.005 0.15 0 0 0</pose>
+          <geometry><box><size>6.02 0.01 0.3</size></box></geometry>
+        </collision>
+        <visual name="wall_pos_y_vis">
+          <pose>0 3.005 0.15 0 0 0</pose>
+          <geometry><box><size>6.02 0.01 0.3</size></box></geometry>
+        </visual>
+
+        <!-- -Y Wall -->
+        <collision name="wall_neg_y_col">
+          <pose>0 -3.005 0.15 0 0 0</pose>
+          <geometry><box><size>6.02 0.01 0.3</size></box></geometry>
+        </collision>
+        <visual name="wall_neg_y_vis">
+          <pose>0 -3.005 0.15 0 0 0</pose>
+          <geometry><box><size>6.02 0.01 0.3</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
