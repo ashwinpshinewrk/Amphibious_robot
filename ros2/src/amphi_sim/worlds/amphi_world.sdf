@@ -16,6 +16,7 @@
     </plugin>
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
     <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+<plugin filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer"/>
 
     <!-- Spherical coordinates required for GPS (NavSat) in Part 3 -->
     <spherical_coordinates>

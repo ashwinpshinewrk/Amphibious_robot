@@ -196,6 +196,18 @@
         </linear_acceleration>
       </imu>
     </sensor>
+    <sensor name="magnetometer_sensor" type="magnetometer">
+  <topic>/imu/mag</topic>
+  <update_rate>66.67</update_rate>
+  <gz_frame_id>imu_link</gz_frame_id>
+  <always_on>true</always_on>
+  <magnetometer>
+    <x><noise type="gaussian"><mean>0.0</mean><stddev>0.000001</stddev></noise></x>
+    <y><noise type="gaussian"><mean>0.0</mean><stddev>0.000001</stddev></noise></y>
+    <z><noise type="gaussian"><mean>0.0</mean><stddev>0.000001</stddev></noise></z>
+  </magnetometer>
+</sensor>
+
   </gazebo>
 
   <!-- Gazebo Jetty GPS (NavSat) Plugin -->
