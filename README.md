@@ -55,6 +55,24 @@ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
 
+## Applications
+
+- **Flood rescue & disaster response** — navigates debris, mud, and flooded zones
+- **Dam & infrastructure inspection** — 3D mapping of walls and underwater tunnels
+- **Environmental monitoring** — wetlands, water quality, invasive species detection
+- **Defense & surveillance** — river/swamp patrol with stealth capabilities
+- **Aquaculture & agriculture** — field irrigation canals and offshore modules
+
+---
+
+## Funding & Achievements
+
+- Funded by **Kerala Technological University** via **Research Seed Money (RSM)**
+- Review paper submitted to **IEEE** conference:  
+*"Revolutionary Screw-Propelled Amphibious Robots for Environmental and Disaster Management"*
+
+---
+
 
 ## Team
 
@@ -65,4 +83,7 @@ colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 - Anandhakrishnan P S
 
 ---
+## License
+
+This project is submitted as an academic mini-project under APJ Abdul Kalam Technological University. All rights reserved by the authors.
 *2026 - 2027*
