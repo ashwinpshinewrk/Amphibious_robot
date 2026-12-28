@@ -49,6 +49,11 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```bash
 sudo apt install ros-lyrical-nav2-bringup ros-lyrical-slam-toolbox ros-lyrical-robot-localization
 ```
+### Release Build
+```bash
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
 
 
 ## Team
