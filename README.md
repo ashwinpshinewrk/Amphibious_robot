@@ -47,7 +47,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ## Dependencies
 
 ```bash
-sudo apt install ros-lyrical-nav2-bringup ros-lyrical-slam-toolbox ros-lyrical-robot-localization
+sudo apt install ros-lyrical-nav2-bringup ros-lyrical-slam-toolbox ros-lyrical-robot-localization ros-lyrical-micro-ros-msgs
 ```
 ### Release Build
 ```bash

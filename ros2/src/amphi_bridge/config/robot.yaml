@@ -1,0 +1,27 @@
+amphi_bridge:
+  ros__parameters:
+    sim: true
+    wheel_separation: 0.35          # meters
+    cmd_timeout_sec: 0.500          # 500 ms failsafe
+    telemetry_stale_sec: 0.150      # ~4.5 missed frames at 30 Hz
+    telemetry_rate_hz: 30.0
+    
+    # Frame IDs
+    odom_frame: "odom"
+    base_frame: "base_link"
+    imu_frame: "imu_link"
+    
+    # Medium fallback if /system/state hasn't published yet ("land" or "water")
+    medium_override: "land"
+    
+    # Covariances (diagonal elements)
+    accel_covariance: [0.04, 0.04, 0.04]
+    gyro_covariance: [0.01, 0.01, 0.01]
+    mag_covariance: [1.0e-12, 1.0e-12, 1.0e-12]
+    odom_twist_covariance: [0.01, 0.01, 0.0, 0.0, 0.0, 0.02] # vx, vy, vz, wx, wy, wz
+
+    # Sim fault injection parameters (runtime adjustable)
+    fault_leak: false
+    fault_low_battery: false
+    fault_rc_override: false
+    fault_blackout_sec: 0.0         # Set > 0.0 to trigger a one-shot N-second telemetry drop
