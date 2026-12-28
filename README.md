@@ -2,19 +2,11 @@
 
 This repo contains all the software , hardware and diagrams.
 
-Built on ROS2 Jazzy.
-
-```
-touch managed_components/micro-ros__micro_ros_espidf_component/micro_ros_src/src/ros2_tracing/tracetools_launch_examples/COLCON_IGNORE
-
-
-```
-
-
+Built on ROS2 Lyrical.
 
 ## Quick Start
 
-You can build this with these steps, but make sure to install ROS2 jazzy, g++ and other dependencies of ROS2.
+You can build this with these steps, but make sure to install ROS2 Lyrical, g++ and other dependencies of ROS2.
 
 -- TODO, conver to Lyrical --
 
@@ -23,46 +15,39 @@ clone the repo. (by git clone)
 cd <to the folder>
 colcon build
 source install/setup.bash
-# Todo add master file to run
 ```
 
 ## Repo Structure.
 
-- `/docs` : Contain all project documentation , reports
-- `/hardware` : Contain all CAD files, electronic schematics and datasheets
-- `/src` : ROS2 source directory with all packages
+- `/ros2` : ROS2 source directory with all packages
+- `/firmware` : Contains firmware code for ESP32
 
 ### ROS2 Structure
 
-- `amphi_hardware` : Contains connects ROS2 to ESP32 
-- `amphi_perceptible` : Contains GoPro video stream processing.
+- `amphi_sim` : Contains Simulation files for Gazebo Jetty.
+- `amphi_description` : Contains URDF and other components of the Robot.
 
 
 ## Running the simulation
 
+> You have to be in the `Amphibious_Robot/ros2` folder
+
 ``` bash
-#On 1 terminal, 
+# On 1 terminal, 
 colcon build
 source install/local_setup.bash
-ros2 launch amphi_plain_sim amphi_launch.py
+ros2 launch amphi_sim sim.launch.py
 
-# on terminal 2
+# On terminal 2
 source install/local_setup.bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
-
-```
-
-```bash
-ros2 run rviz2 rviz2 --ros-args -p use_sim_time:=true
-
-ros2 run teleop_twist_keyboard teleop_twist_keyboard 
 
 ```
 
 ## Dependencies
 
 ```bash
-sudo apt install  ros-jazzy-ros2-control ros2-jazzy-webots-ros2 ros-jazzy-slam-toolbox libserial-dev
+sudo apt install ros-lyrical-nav2-bringup ros-lyrical-slam-toolbox ros-lyrical-robot-localization
 ```
 
 
