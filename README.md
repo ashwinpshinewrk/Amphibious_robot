@@ -26,7 +26,7 @@ source install/setup.bash
 
 - `amphi_sim` : Contains Simulation files for Gazebo Jetty.
 - `amphi_description` : Contains URDF and other components of the Robot.
-
+- `amphi_interfaces` : Custom messages and services for the robot.
 
 ## Running the simulation
 
